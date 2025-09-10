@@ -10,6 +10,8 @@ import AddDepartment from './components/department/department/AddDepartment';
 import EditDepartment from './components/department/department/EditDepartment';
 import List from './components/department/employee/List';
 import Add from './components/department/employee/Add';
+import View from './components/department/employee/View';
+import Edit from './components/department/employee/Edit';
 function App() {
 
   return (
@@ -30,8 +32,10 @@ function App() {
         <Route path="/admin-dashboard/department/:id" element={<EditDepartment/>}></Route>
         <Route path="/admin-dashboard/employees" element={<List/>}></Route>
         <Route path="/admin-dashboard/add-employee" element={<Add/>}></Route>
-
+<Route path="/admin-dashboard/employee/:id" element={<View/>}></Route>
+<Route path="/admin-dashboard/employees/edit/:id" element={<Edit/>}></Route>
       </Route>
+      
      <Route path="/employee-dashboard" element={<EmployeeDashboard />}></Route>
    </Routes>
    </BrowserRouter>
