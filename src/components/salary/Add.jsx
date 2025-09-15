@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from "react";
-import { fetchDepartments } from "../../../utils/EmployeeHelper";
+import { fetchDepartments,getEmployees} from "../../utils/EmployeeHelper";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 
 const Add = () => {
   const navigate = useNavigate();
-  const [employee, setEmployee] = useState({
-    name:'',
-    maritalStatus:'',
-    designation:'',
-    salary:'',
-    department:''
+  const [salary, setSalary] = useState({
+    employeeId:null,
+    basicSalary:0,
+    allowances:0,
+    deductions:0,
+    payDate:null,
 
   });
   const [departments,setDepartments]=useState(null);
-  const [employees,setEmployees]=useState(null);
-  const {id}= useParams()
+  const [employees,setEmployees]=useState([]);
+
 
   useEffect(() => {
     const getDepartments = async () => {
@@ -27,51 +27,22 @@ const Add = () => {
   }, []);
 
   const handleDepartment= async(e)=>{
-
+const emps=await getEmployees(e.target.value)
+setEmployees(emps)
   }
-   useEffect(()=>{
 
-    const fetchEmployee=async()=>{
-      try{
-        const response=await axios.get(`http://localhost:5000/api/employee/${id}`,{
-          headers:{
-            Authorization:`Bearer ${localStorage.getItem('token')}`
-          }
-        })
-        7
-        if(response.data.success){
-          const employee=response.data.employee
-         setEmployee((prev)=>({...prev,name:employee.userId.name,maritalStatus:employee.maritalStatus,
-          designation:employee.designation,
-          salary:employee.salary,
-          department:employee.department
-         }));
-
-        }
-      }catch(error){
-        if(error.response && error.response.data){
-        alert(error.response.data.error)
-      }
-
-      }
-
-    };
-    
-  fetchEmployee();
-    
-  },[]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     
-      setEmployee((prevData) => ({ ...prevData, [name]: value }));
+      setSalary((prevData) => ({ ...prevData, [name]: value }));
     
   };
     const handleSubmit = async(e) => {
     e.preventDefault()
     
     try{
-     const response =await axios.put(`http://localhost:5000/api/employee/${id}`,employee,{
+     const response =await axios.post(`http://localhost:5000/api/salary/add`,salary,{
       headers: {
         "Authorization" : `Bearer ${localStorage.getItem('token')
 
@@ -88,7 +59,7 @@ const Add = () => {
     }
   }
   return (
-    <>{departments && employee ? (
+    <>{departments ? (
     <div className="max-w-4xl mx-auto mt-10 bg-white p-8 rounded-md shadow-md">
       <h2 className="text-2xl font-bold mb-6">Add Salary</h2>
     
@@ -96,14 +67,14 @@ const Add = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
        {/* {Department} */}
 
-          <div className="col-span-21">
+          <div >
             <label className="block text-sm font-medium text-gray-700">
               Department
             </label>
             <select
               name="department"
               onChange={handleDepartment}
-              value={employee.department}
+             
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
               required
             >
@@ -123,9 +94,9 @@ const Add = () => {
               Employee
             </label>
             <select
-              name="department"
+              name="employeeId"
               onChange={handleChange}
-              value={employee.department}
+            
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
               required
             >
@@ -138,36 +109,20 @@ const Add = () => {
             </select>
           </div>
           
-          {/* {Marital Status} */}
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Marital Status
-            </label>
-            <select
-              name="maritalStatus"
-              onChange={handleChange}
-              value={employee.maritalStatus}
-              className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
-            >
-              <option value="">Select Status</option>
-              <option value="single">single</option>
-              <option value="married">married</option>
-            </select>
-          </div>
+        
 
           {/* {Designation} */}
 
           <div>
             <label className="block text-sm font-medium text-gray-700">
-              Designation
+             Basic Salary
             </label>
             <input
-              type="text"
-              name="designation"
+              type="number"
+              name="basicSalary"
               onChange={handleChange}
-              value={employee.designation}
-              placeholder="Designation"
+              
+              placeholder="basic salary"
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
               required
             />
@@ -178,21 +133,45 @@ const Add = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700">
-              Salary
+              Alowances
             </label>
             <input
               type="number"
-              name="salary"
+              name="allowances"
               onChange={handleChange}
-              value={employee.salary}
-              placeholder="Salary"
+              placeholder="allowances"
               className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
               required
             />
           </div>
         
 
-
+   <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Deductions
+            </label>
+            <input
+              type="number"
+              name="deductions"
+              onChange={handleChange}
+              placeholder="deductions"
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
+              required
+            />
+          </div>
+           <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Pay Date
+            </label>
+            <input
+              type="date"
+              name="payDate"
+              onChange={handleChange}
+              className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
+              required
+            />
+          </div>
+        
           {/* {Image Upload} */}
 
         </div>
@@ -201,7 +180,7 @@ const Add = () => {
 
           className="w-full mt-6 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-md"
         >
-          Edit Employee
+          Add salary
         </button>
       </form>
     </div>

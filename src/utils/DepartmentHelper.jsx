@@ -33,7 +33,7 @@ try{
       
 
         if(response.data.success){
-         onDepartmentDelete(id)
+         onDepartmentDelete()
 
         }
       }catch(error){

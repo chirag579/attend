@@ -5,12 +5,12 @@ import DataTable from 'react-data-table-component'
 import { useState,useEffect } from 'react'
 import axios from 'axios'
 import { columns } from '../../../utils/EmployeeHelper'
-const List = () => {
+const  List = () => {
   const [employees,setEmployees]=useState([])
   const [empLoading,setEmpLoading]=useState(false)
  const [filteredEmployee,setFilteredEmployees]=useState([])
 
-    useEffect(()=>{
+   
   
       const fetchEmployees=async()=>{
         setEmpLoading(true)
@@ -46,6 +46,7 @@ const List = () => {
           setEmpLoading(false);
         }
       };
+       useEffect(()=>{
       
     fetchEmployees();
       
@@ -78,7 +79,7 @@ const List = () => {
         </Link>
     </div>
     <div>
-      <DataTable columns={columns} data={filteredEmployee}/>
+      <DataTable columns={columns} data={filteredEmployee} pagination/>
     </div>
     </div>
   )

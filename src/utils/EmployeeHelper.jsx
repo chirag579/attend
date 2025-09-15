@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/authcontext";
 export const columns =[
 
   {
@@ -57,18 +58,18 @@ departments=response.data.departments
      return departments
     };
     
-export const fetchEmployees=async()=>{
+export const getEmployees = async (id) =>{
       let employees;
      
       try{
-        const response=await axios.get("http://localhost:5000/api/employee/salary",{
+        const response=await axios.get(`http://localhost:5000/api/employee/department/${id}`,{
           headers:{
             "Authorization":`Bearer ${localStorage.getItem('token')}`
           }
         })
 
         if(response.data.success){
-departments=response.data.departments
+employees=response.data.employees
         }
       }catch(error){
         if(error.response && !error.response.data.success){
@@ -76,12 +77,11 @@ departments=response.data.departments
       }
 
       }
-     return departments
+     return employees
     };
     
 export const EmployeeButtons =({Id})=>{
 const navigate=useNavigate();
-
 
   return(
     <div className="flex space-x-3">
@@ -90,9 +90,9 @@ const navigate=useNavigate();
       <button className="px-3 py-1 bg-blue-600 text-white"
       onClick={()=>navigate(`/admin-dashboard/employees/edit/${Id}`)}>Edit</button>
 <button className="px-3 py-1 bg-yellow-600 text-white"
-      onClick={()=>handleDelete(Id)}>Salary</button>
+      onClick={()=>navigate(`/admin-dashboard/employees/salary/${Id}`)}>Salary</button>
       <button className="px-3 py-1 bg-red-600 text-white"
-      onClick={()=>handleDelete(Id)}>Leave</button>
+      onClick={()=>navigate(`/admin-dashboard/employees/leaves/${Id}`)}>Leave</button>
     </div>
   )
 }

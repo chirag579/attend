@@ -9,13 +9,11 @@ const DepartmentList = () => {
   const [departments,setDepartments]=useState([])
   const [depLoading,setDepLoading]=useState(false)
   const [filteredDepartments,setfilteredDepartments]=useState([])
-  const onDepartmentDelete = async (id)=>{
-    const data=await departments.filter(dep=>dep._id!==id )
-    setDepartments(data)
+  const onDepartmentDelete = async ()=>{
+   
+     fetchDepartments();
   }
-  useEffect(()=>{
-
-    const fetchDepartments=async()=>{
+  const fetchDepartments=async()=>{
       setDepLoading(true)
       try{
         const response=await axios.get("http://localhost:5000/api/department",{
@@ -47,6 +45,9 @@ setfilteredDepartments(data);
         setDepLoading(false);
       }
     };
+  useEffect(()=>{
+
+    
     
   fetchDepartments();
     

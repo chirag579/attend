@@ -12,6 +12,14 @@ import List from './components/department/employee/List';
 import Add from './components/department/employee/Add';
 import View from './components/department/employee/View';
 import Edit from './components/department/employee/Edit';
+import AddSalary from './components/salary/Add';
+import ViewSalary from './components/salary/View'
+import Summary from './components/department/EmployeeDashboard/Summary';
+import LeaveList from './components/department/leave/List';
+import AddLeave from './components/department/leave/Add';
+import Setting from './components/department/EmployeeDashboard/Setting';
+import Table from './components/department/leave/Table';
+import Details from './components/department/leave/Details';
 function App() {
 
   return (
@@ -34,9 +42,29 @@ function App() {
         <Route path="/admin-dashboard/add-employee" element={<Add/>}></Route>
 <Route path="/admin-dashboard/employee/:id" element={<View/>}></Route>
 <Route path="/admin-dashboard/employees/edit/:id" element={<Edit/>}></Route>
+<Route path="/admin-dashboard/employees/salary/:id" element={<ViewSalary/>}></Route>
+<Route path="/admin-dashboard/salary/add" element={<AddSalary/>}></Route>
+<Route path="/admin-dashboard/leaves" element={<Table/>}></Route>
+<Route path="/admin-dashboard/leaves/:id" element={<Details/>}></Route>
+<Route path="/admin-dashboard/employees/leaves/:id" element={<LeaveList/>}></Route>
+<Route path="/admin-dashboard/setting" element={<Setting/>}></Route>
       </Route>
       
-     <Route path="/employee-dashboard" element={<EmployeeDashboard />}></Route>
+     <Route path="/employee-dashboard" element={
+      <PrivateRoute>
+        <RoleBaseRoutes requiredRole={["admin","employee"]}>
+      <EmployeeDashboard />
+      </RoleBaseRoutes>
+      </PrivateRoute>
+      }>
+        <Route index element={<Summary/>}></Route>
+        <Route path="/employee-dashboard/profile/:id" element={<View/>}></Route>
+        <Route path="/employee-dashboard/leaves/:id" element={<LeaveList/>}></Route>
+        <Route path="/employee-dashboard/add-leave" element={<AddLeave/>}></Route>
+        <Route path="/employee-dashboard/salary/:id" element={<ViewSalary/>}></Route>
+         <Route path="/employee-dashboard/setting" element={<Setting/>}></Route>
+         
+      </Route>
    </Routes>
    </BrowserRouter>
   )

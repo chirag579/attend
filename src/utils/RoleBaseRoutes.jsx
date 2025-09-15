@@ -8,7 +8,7 @@ const RoleBaseRoutes = ({children,requiredRole}) => {
   }
    return user ? children:<Navigate to="/login"/>
    
-   if(!requiredRole.includes(user.role)){
+  if(!requiredRole.includes(user.role)){
 
     return <Navigate to="/unauthorized"/>
 
