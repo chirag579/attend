@@ -15,7 +15,7 @@ const AdminSummary = () => {
   useEffect(()=>{
     const fetchSummary=async()=>{
     try {
-      const sum=await axios.get('http://localhost:5000/api/dashboard/summary',{
+      const sum=await axios.get('https://serv1-lovat.vercel.app/api/dashboard/summary',{
        headers:{
         "Authorization":`Bearer ${localStorage.getItem('token')}`
        }

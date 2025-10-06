@@ -24,7 +24,7 @@ const handleSubmit=async(e)=>{
   }else{
     try {
       const response=await axios.put(
-        "http://localhost:5000/api/setting/change-password",setting,{
+        "https://serv1-lovat.vercel.app/api/setting/change-password",setting,{
           headers:{
              Authorization:`Bearer ${localStorage.getItem("token")}`      
           },
