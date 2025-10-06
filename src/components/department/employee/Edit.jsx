@@ -33,7 +33,7 @@ const Edit = () => {
             Authorization:`Bearer ${localStorage.getItem('token')}`
           }
         })
-        7
+        
         if(response.data.success){
           const employee=response.data.employee
          setEmployee((prev)=>({...prev,name:employee.userId.name,maritalStatus:employee.maritalStatus,

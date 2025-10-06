@@ -5,7 +5,7 @@ import { useState,useEffect } from "react";
 const View = () => {
   const { id } = useParams();
   const [employee,setEmployee]=useState(null)
- useEffect(()=>{
+
 
     const fetchEmployee=async()=>{
       try{
@@ -14,7 +14,7 @@ const View = () => {
             Authorization:`Bearer ${localStorage.getItem('token')}`
           }
         })
-        7
+        
         if(response.data.success){
          setEmployee(response.data.employee)
 
@@ -22,15 +22,16 @@ const View = () => {
       }catch(error){
         if(error.response && error.response.data){
         alert(error.response.data.error)
+        
       }
 
       }
 
     };
-    
+     useEffect(()=>{
   fetchEmployee();
     
-  },[]);
+  },[id]);
   return (
   <>{employee ?(
   <div className="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-md shadow-md">
