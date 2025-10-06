@@ -234,22 +234,7 @@ formDataObj.append(key,formData[key])
             </select>
           </div>
 
-          {/* {Image Upload} */}
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Upload Image
-            </label>
-            <input
-              type="file"
-              name="image"
-              onChange={handleChange}
-              placeholder="Upload Image"
-              accept="image/*"
-              className="mt-1 p-2 block w-full border border-gray-300 rounded-md"
-              required
-            />
-          </div>
+        
         </div>
         <button
           type="submit"
