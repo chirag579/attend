@@ -9,7 +9,7 @@ const View = () => {
 
     const fetchEmployee=async()=>{
       try{
-        const response=await axios.get(`https://serv1-lovat.vercel.app/api/employee/${id}`,{
+        const response=await axios.get(`http://localhost:4000/api/employee/${id}`,{
           headers:{
             Authorization:`Bearer ${localStorage.getItem('token')}`
           }
@@ -40,7 +40,7 @@ const View = () => {
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
-      <img src={`https://serv1-lovat.vercel.app/${employee.userId.profileImage}`} 
+      <img src={`http://localhost:4000/${employee.userId.profileImage}`} 
       className="rounded-full border w-72"
       />
     </div>

@@ -11,7 +11,7 @@ const[filteredleaves,setfilteredleaves]=useState([])
   
     const fetchLeaves=async()=>{
  try{
-          const response=await axios.get("https://serv1-lovat.vercel.app/api/leave",{
+          const response=await axios.get("http://localhost:4000/api/leave",{
             headers:{
               "Authorization":`Bearer ${localStorage.getItem('token')}`
             }

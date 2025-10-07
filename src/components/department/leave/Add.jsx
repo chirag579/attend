@@ -19,13 +19,13 @@ const Add = () => {
     e.preventDefault();
 
     try {
-      const response = await axios.post(`https://serv1-lovat.vercel.app/api/leave/add`,leave, {
+      const response = await axios.post(`http://localhost:4000/api/leave/add`,leave, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
       });
       if (response.data.success) {
-        navigate("/employee-dashboard/leaves/${user._id}");
+        navigate(`/employee-dashboard/leaves/${user._id}`);
       }
     } catch (error) {
       if (error.response && !error.response.data.success) {
@@ -99,7 +99,7 @@ const Add = () => {
           type="submit"
           className="w-full mt-6 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-md"
         >
-          Add Salary
+          Add Leave
         </button>
       </form>
     </div>

@@ -12,7 +12,7 @@ const List = () => {
 
   const fetchLeaves=async()=>{
     try{
-    const response=await axios.get(`https://serv1-lovat.vercel.app/api/leave/${id}/${user.role}`,{
+    const response=await axios.get(`http://localhost:4000/api/leave/${id}/${user.role}`,{
     headers:{
       Authorization:`Bearer ${localStorage.getItem("token")}`,
     },
@@ -42,17 +42,13 @@ const List = () => {
       <h3 className="text-2xl font-bold">Manage Leaves</h3>
       </div>
       <div className="flex justify-between items-center">
-        <input
-        type="text"
-        placeholder="Search By Dep Name"
-        className="px-4 py-0.5 border"
-        />
+      
         {user.role==="employee"&&(
         <Link
         to="/employee-dashboard/add-leave"
         className='px-4 py-1 bg-teal-600 rounded text-white'
         >
-        Add New Employee
+        Add 
       </Link>
       )}
       </div>
